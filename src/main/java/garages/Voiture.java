@@ -55,8 +55,11 @@ public class Voiture {
 	 * @return l'ensemble des garages visités par cette voiture
 	 */
 	public Set<Garage> garagesVisites() {
-		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		Set<Garage> garages = new HashSet<>();
+		for (Stationnement s :myStationnements){
+			garages.add(s.getGarageVisite());
+		}
+		return garages;
 	}
 
 	/**
@@ -70,7 +73,6 @@ public class Voiture {
 		}else {
 			return false;
 		}
-		// TODO: Implémenter cette méthode
 		// Vrai si il y a des stationnements et le dernier stationnement est en cours
 	}
 
@@ -93,10 +95,14 @@ public class Voiture {
 	 */
 
 	public void imprimeStationnements(PrintStream out) {
-		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
-		// Utiliser les méthodes toString() de Garage et Stationnement
-
+		for (Garage g : garagesVisites()) {
+			out.println(g + ":");
+			for (Stationnement s : myStationnements) {
+				if (g.equals(s.getGarageVisite())) {
+					out.println("    " + s);
+				}
+			}
+		}
 	}
 
 }
